@@ -6,7 +6,7 @@
 <title>Caerum 工作室</title>
 <meta name="description" content="一个人的工作室，做故事、小工具和能玩的东西。">
 <link rel="canonical" href="https://www.caerum.top/">
-<meta property="og:type" content="website"><meta property="og:title" content="Caerum 工作室"><meta property="og:description" content="一个人的工作室，做故事、小工具和能玩的东西。">
+<meta property="og:type" content="website"><meta property="og:title" content="Caerum 工作室"><meta property="og:description" content="还亮着灯。">
 <meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1214"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" media="print" onload="this.media='all'">
@@ -39,9 +39,9 @@ button{font:500 16px var(--sans);cursor:pointer}
 .lang button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink);min-height:44px;padding:0 12px;font-weight:400}
 .lang button[aria-pressed=true]{border-color:var(--red)}
 .top nav{display:flex;gap:26px;align-items:center}.top nav a{text-decoration:none;padding-block:9px}.top nav a:hover{color:var(--red)}
-.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 48px;padding:clamp(28px,4.4vw,68px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) clamp(26px,3vw,44px)}
+.say{padding:clamp(36px,5.5vw,84px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) clamp(56px,7vw,104px)}
 .say h1{font-size:clamp(44px,8vw,116px);line-height:1.05;margin-left:-.03em}
-.say p{font-family:var(--serif);font-size:clamp(18px,1.6vw,23px);line-height:1.65;max-width:19em;padding-bottom:.5em}
+.say p{font-family:var(--serif);font-size:clamp(19px,2vw,28px);line-height:1.5;margin-top:clamp(16px,2vw,28px);color:#d5cfc2}
 .reel{display:flex;width:max-content;animation:reel 110s linear infinite}
 .reel:hover,.reel:focus-within{animation-play-state:paused}
 .reel div{display:flex;gap:10px;padding-right:10px}
@@ -51,14 +51,14 @@ button{font:500 16px var(--sans);cursor:pointer}
 .reel .two i{width:120px;height:4px;background:#8c3526;position:relative}.reel .two i::before,.reel .two i::after{content:"";position:absolute;top:-7px;left:-9px;width:18px;height:18px;border-radius:50%;background:#8c3526}.reel .two i::after{left:auto;right:-9px}
 .reel a:focus-visible{outline-offset:-4px}
 @keyframes reel{to{transform:translateX(-50%)}}
-@media(max-width:760px){.top nav{display:none}.say{padding-top:34px}}
+@media(max-width:760px){.top nav{display:none}}
 @media(prefers-reduced-motion:reduce){.hero .wrap{overflow-x:auto}.reel div+div{display:none}}
 </style>
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
   <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#soup" data-k="c1">海龟汤</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a></nav></div>
- <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">一个人的工作室，做故事、小工具和能玩的东西。</p></div>
+ <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
  <div class="wrap"><div class="reel" id="reel"></div></div>
 </header>
 
@@ -159,7 +159,7 @@ const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>
 $('#reel').innerHTML=strip(0)+strip(1);
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
-th:{name:'Caerum Studio',lead:'สตูดิโอของคนคนเดียว ทำเรื่องเล่า เครื่องมือเล็ก ๆ และเกม',
+th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
 a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',
 b1:'สองสถานี',b2:'กำลังเขียนนิยาย',b3:'นิยายต้นฉบับว่าด้วยความรู้สึกของคนเมือง เมื่อเขียนจบจะดัดแปลงเป็นบท แล้วสร้างเป็นหนังสั้น ตอนนี้กำลังขัดเกลาตัวละคร บทสนทนา และรายละเอียดเล็ก ๆ ในชีวิตประจำวัน',
 c1:'ซุปเต่า',c2:'กำลังเขียนต่อเนื่อง',c3:'เกมไขปริศนาแบบเล่นหลายคน ผู้ดำเนินเกมเล่าเรื่องที่ไม่ครบ ผู้เล่นถามคำถามเพื่อประกอบความจริง เรื่องของที่นี่ค่อนข้างยาว ต้องเก็บเบาะแสทีละชิ้น แล้วจึงเห็นภาพทั้งหมดในตอนท้าย',c4:'เรื่องที่คัดไว้จะชวนเพื่อนมาลองเล่น แล้วนำกลับมาแก้',
@@ -167,7 +167,7 @@ s1:'ประกาศตามหาสุนัข',s2:'กริ่งเร�
 d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบบที่เล่นได้ กำลังทำงานภาพ',d3:'เกมสยองขวัญที่เล่นบนเว็บ ว่าด้วยกฎประหลาดที่ต้องทำตาม มีห้องเวร ทางเดิน วินาทีที่ไฟกลับมา และเงาดำที่ไม่ควรอยู่ตรงนั้น',on:'สับสวิตช์เปิดไฟ',off:'ตัดไฟ',g1:'ภาพจากเกม: ห้องเวร',g2:'ฉาก: ล็อบบี้',g3:'ฉาก: บันได',
 h:'สิ่งที่ใส่ใจเวลาทำงาน',h1:'ซ่อนความรู้สึกไว้ในรายละเอียด',h1p:'ไม่อธิบายมากเกินไป ไม่เร่งให้ใครซึ้ง เหลือที่ว่างไว้ให้คนดู',h2:'เรื่องต้องสมเหตุสมผลก่อน',h2p:'ไม่มีจุดหักมุมก็ได้ แต่ตัวละครและเหตุผลต้องไม่เสียไปเพราะมัน',h3:'ทำออกมาก่อน แล้วค่อย ๆ แก้',h3p:'เริ่มจากเวอร์ชันเล็กที่สุดที่ใช้ได้ เล่นได้ อ่านได้ แล้วเดินต่อด้วยเสียงตอบรับจริง',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
-en:{name:'Caerum Studio',lead:'A one-person studio making stories, small tools and things to play.',
+en:{name:'Caerum Studio',lead:'Lights still on.',
 a1:'Shake a Cup',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',
 b1:'Two Stations',b2:'Novel in progress',b3:'An original novel about feelings in a big city. Once written, it becomes a script, then a short film. For now the work is on the characters, their everyday talk and the small details of living.',
 c1:'Turtle Soup',c2:'Ongoing',c3:'A group deduction game: the host tells an incomplete story, and players ask questions until the truth comes together. These run longer than usual, with clues earned piece by piece and the full picture only at the end.',c4:'The chosen ones are played with friends, then revised.',
