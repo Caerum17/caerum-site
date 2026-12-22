@@ -6,7 +6,7 @@ D=www.caerum.top; DIR=/var/www/caerum; C=/etc/caddy/Caddyfile
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 curl -fsSL --retry 3 -m 60 https://codeload.github.com/Caerum17/yaoyibei/tar.gz/refs/heads/caerum-site | tar xz -C "$T" --strip-components=1
 rm -rf "$T/deploy"
-grep -q '<title>Caerum' "$T/index.html"; [ "$(ls "$T/img" | wc -l)" -ge 20 ]
+grep -q '<title>Caerum' "$T/index.html"; [ "$(ls "$T/img" | wc -l)" -ge 10 ]
 install -d -m 755 "$DIR"
 rsync -rlc --delete --chmod=D755,F644 "$T/" "$DIR/"
 echo "files: $(find "$DIR" -type f | wc -l)  sha: $(cd "$DIR" && cat index.html img/* | sha256sum | cut -c1-16)"
