@@ -69,11 +69,20 @@ button{font:500 16px var(--sans);cursor:pointer}
 .row figure{flex:0 0 clamp(230px,27vw,360px);scroll-snap-align:start}
 .row img{aspect-ratio:4/5;object-fit:cover;background:#22302f}
 .row figcaption{margin-top:8px;color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(28px,3.6vw,52px)}
+.cards img{aspect-ratio:4/5;object-fit:cover;background:#22302f;box-shadow:0 18px 40px #0008}
+.cap{color:var(--soft);font-size:15px;margin-top:14px}
+.count{display:flex;align-items:baseline;gap:12px;margin-top:clamp(44px,5vw,72px)}.count b{font:600 clamp(48px,6vw,80px)/1 var(--serif);color:var(--red)}.count span{font-family:var(--serif);font-size:clamp(18px,1.8vw,24px)}
+@media(max-width:640px){.cards{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cards figure{scroll-snap-align:start}}
+.row{margin-top:clamp(18px,2vw,28px)!important}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ctl .ar{width:46px;min-height:46px;border:1px solid #6b7d77;background:none;color:var(--ink);font-size:20px}.ctl .ar:hover{background:var(--ink);color:var(--deep)}
 </style>
 <section class="sec" id="shake"><div class="in head"><div><h2 data-k="a1">摇一杯</h2><p class="st" data-k="a2">已上线，持续完善</p></div>
  <p class="d" data-k="a3">给下班回家的人用的调酒手册。摇一下，决定今晚喝什么，再配一句说得出你心情的话。面向泰国人和在泰国生活的中国人，支持中文、泰语和英语。</p></div>
+ <div class="in cards"><figure><img src="img/s-tom_collins.webp" alt="" width="720" height="900" loading="lazy"></figure><figure><img src="img/s-negroni.webp" alt="" width="720" height="900" loading="lazy"></figure><figure><img src="img/s-paloma.webp" alt="" width="720" height="900" loading="lazy"></figure></div>
+ <p class="in cap" data-k="a5">摇出来的那杯，可以直接分享：海报、一句文案、扫码就能打开。</p>
+ <div class="in count"><b>100</b><span data-k="a6">款酒，每款一张海报</span></div>
  <div class="row" id="posters" tabindex="0"></div>
  <div class="in ctl"><button class="ar" id="prev" type="button">←</button><button class="ar" id="next" type="button">→</button><a class="btn" href="https://drink.caerum.top/" data-k="a4">打开摇一杯</a></div></section>
 
@@ -149,18 +158,18 @@ footer{border-top:1px solid var(--line)}
 <script>
 {
 const $=s=>document.querySelector(s);
-const P=[['negroni','Negroni'],['mojito','Mojito'],['cuba_libre','Cuba Libre'],['old_fashioned','Old Fashioned'],['highball','Highball'],['tequila_sunrise','Tequila Sunrise'],['gin_tonic','Gin & Tonic'],['brandy_soda','Brandy Soda'],['margarita','Margarita'],['screwdriver','Screwdriver'],['vodka_sprite','Vodka Sprite'],['whisky_cola','Whisky Cola']];
-$('#posters').innerHTML=P.map(([f,n])=>`<figure><img src="img/p-${f}.webp" alt="${n.replace('&','&amp;')}" width="600" height="750"><figcaption>${n.replace('&','&amp;')}</figcaption></figure>`).join('');
+const P=[['gimlet','Gimlet'],['daiquiri','Daiquiri'],['sea_breeze','Sea Breeze'],['bloody_mary','Bloody Mary'],['whisky_ginger','Whisky Ginger'],['mojito','Mojito'],['aperol_spritz','Aperol Spritz'],['thai_beer_ice','Thai Beer on Ice'],['gin_fizz','Gin Fizz'],['cape_codder','Cape Codder'],['bees_knees','Bee’s Knees'],['margarita','Margarita'],['rum_orange','Rum & Orange'],['moscow_mule','Moscow Mule'],['cuba_libre','Cuba Libre'],['espresso_martini','Espresso Martini'],['cosmopolitan','Cosmopolitan'],['tequila_sunrise','Tequila Sunrise'],['vodka_energy','Vodka & Energy'],['french75','French 75'],['whisky_apple','Whisky Apple']];
+$('#posters').innerHTML=P.map(([f,n])=>`<figure><img src="img/p-${f}.webp" alt="${n.replace('&','&amp;')}" width="560" height="700"><figcaption>${n.replace('&','&amp;')}</figcaption></figure>`).join('');
 const S=[['dog','s1','《寻狗启事》'],['bell','s2','《呼叫铃》'],['echo','s3','《那是昨天的》'],['loser','s4','《输家》'],['floor','s5','《同一层》'],['last','s6','《末班车》']];
 $('#stills').innerHTML=S.map(([f,k,n])=>`<figure><img src="img/${f}.webp" alt="" width="1280" height="612" loading="lazy"><figcaption data-k="${k}">${n}</figcaption></figure>`).join('');
 // 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。以后加摄影，在这里插入即可
-const R=[['shake','p-cuba_libre',600,750],['soup','dog',1280,612,'72%'],['stations'],['shake','p-tequila_sunrise',600,750],['soup','echo',1280,612,'22%'],['shake','p-highball',600,750],['blackout','hall-on',1920,1080,'50%'],['shake','p-margarita',600,750],['soup','last',1280,603,'30%']];
+const R=[['shake','s-tom_collins',720,900],['soup','dog',1280,612,'72%'],['stations'],['shake','p-gimlet',560,700],['soup','echo',1280,612,'22%'],['shake','s-negroni',720,900],['blackout','hall-on',1920,1080,'50%'],['shake','s-paloma',720,900],['soup','last',1280,603,'30%']];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>f?`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`:`<a class="two" href="#${id}"><span data-k="b1">《两站》</span><i></i></a>`).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
 th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
-a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',
+a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',a5:'แก้วที่เขย่าได้ แชร์ได้ทันที: โปสเตอร์ ข้อความหนึ่งประโยค และสแกนเพื่อเปิด',a6:'เครื่องดื่ม แต่ละแก้วมีโปสเตอร์ของตัวเอง',
 b1:'สองสถานี',b2:'กำลังเขียนนิยาย',b3:'นิยายต้นฉบับว่าด้วยความรู้สึกของคนเมือง เมื่อเขียนจบจะดัดแปลงเป็นบท แล้วสร้างเป็นหนังสั้น ตอนนี้กำลังขัดเกลาตัวละคร บทสนทนา และรายละเอียดเล็ก ๆ ในชีวิตประจำวัน',
 c1:'ซุปเต่า',c2:'กำลังเขียนต่อเนื่อง',c3:'เกมไขปริศนาแบบเล่นหลายคน ผู้ดำเนินเกมเล่าเรื่องที่ไม่ครบ ผู้เล่นถามคำถามเพื่อประกอบความจริง เรื่องของที่นี่ค่อนข้างยาว ต้องเก็บเบาะแสทีละชิ้น แล้วจึงเห็นภาพทั้งหมดในตอนท้าย',c4:'เรื่องที่คัดไว้จะชวนเพื่อนมาลองเล่น แล้วนำกลับมาแก้',
 s1:'ประกาศตามหาสุนัข',s2:'กริ่งเรียก',s3:'นั่นเป็นเสียงของเมื่อวาน',s4:'ผู้แพ้',s5:'ชั้นเดียวกัน',s6:'รถไฟขบวนสุดท้าย',
@@ -168,7 +177,7 @@ d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบ�
 h:'สิ่งที่ใส่ใจเวลาทำงาน',h1:'ซ่อนความรู้สึกไว้ในรายละเอียด',h1p:'ไม่อธิบายมากเกินไป ไม่เร่งให้ใครซึ้ง เหลือที่ว่างไว้ให้คนดู',h2:'เรื่องต้องสมเหตุสมผลก่อน',h2p:'ไม่มีจุดหักมุมก็ได้ แต่ตัวละครและเหตุผลต้องไม่เสียไปเพราะมัน',h3:'ทำออกมาก่อน แล้วค่อย ๆ แก้',h3p:'เริ่มจากเวอร์ชันเล็กที่สุดที่ใช้ได้ เล่นได้ อ่านได้ แล้วเดินต่อด้วยเสียงตอบรับจริง',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
 en:{name:'Caerum Studio',lead:'Lights still on.',
-a1:'Shake a Cup',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',
+a1:'Shake a Cup',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',a5:'The drink you shake can be shared as is: a poster, one line, and a code to scan.',a6:'drinks, each with its own poster',
 b1:'Two Stations',b2:'Novel in progress',b3:'An original novel about feelings in a big city. Once written, it becomes a script, then a short film. For now the work is on the characters, their everyday talk and the small details of living.',
 c1:'Turtle Soup',c2:'Ongoing',c3:'A group deduction game: the host tells an incomplete story, and players ask questions until the truth comes together. These run longer than usual, with clues earned piece by piece and the full picture only at the end.',c4:'The chosen ones are played with friends, then revised.',
 s1:'Lost Dog',s2:'The Call Bell',s3:'That Was Yesterday’s',s4:'The Loser',s5:'Same Floor',s6:'The Last Train',
