@@ -47,8 +47,6 @@ button{font:500 16px var(--sans);cursor:pointer}
 .reel div{display:flex;gap:10px;padding-right:10px}
 .reel a{position:relative;flex:none;height:clamp(250px,33vw,460px);display:block;background:#22302f;overflow:hidden}
 .reel img{height:100%;width:auto;max-width:none;object-fit:cover}.reel .wide{aspect-ratio:1.12}.reel .wide img{width:100%}
-.reel .two{width:clamp(180px,22vw,310px);background:#b9c6c2;color:#16211f;text-decoration:none;display:grid;place-content:center;justify-items:center;gap:26px;font:600 clamp(26px,3.2vw,46px)/1.2 var(--serif);text-align:center}
-.reel .two i{width:120px;height:4px;background:#8c3526;position:relative}.reel .two i::before,.reel .two i::after{content:"";position:absolute;top:-7px;left:-9px;width:18px;height:18px;border-radius:50%;background:#8c3526}.reel .two i::after{left:auto;right:-9px}
 .reel a:focus-visible{outline-offset:-4px}
 @keyframes reel{to{transform:translateX(-50%)}}
 @media(max-width:760px){.top nav{display:none}}
@@ -204,8 +202,8 @@ const $=s=>document.querySelector(s);
 const S=[['dog','s1','《寻狗启事》'],['bell','s2','《呼叫铃》'],['echo','s3','《那是昨天的》'],['loser','s4','《输家》'],['floor','s5','《同一层》'],['last','s6','《末班车》']];
 $('#stills').innerHTML=S.map(([f,k,n])=>`<figure><img src="img/${f}.webp" alt="" width="1280" height="612" loading="lazy"><figcaption data-k="${k}">${n}</figcaption></figure>`).join('');
 // 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。以后加摄影，在这里插入即可
-const R=[['shake','s-tom_collins',720,900],['soup','dog',1280,612,'72%'],['stations'],['soup','echo',1280,612,'22%'],['shake','s-negroni',720,900],['blackout','hall-on',1920,1080,'50%'],['soup','last',1280,603,'30%'],['photo','ph-w2',1400,788],['photo','ph-p5',788,1400]];
-const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>f?`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`:`<a class="two" href="#${id}"><span data-k="b1">《两站》</span><i></i></a>`).join('')+'</div>';
+const R=[['shake','s-tom_collins',720,900],['soup','dog',1280,612,'72%'],['stations','stations',1536,1024,'95%'],['soup','echo',1280,612,'22%'],['shake','s-negroni',720,900],['blackout','hall-on',1920,1080,'50%'],['soup','last',1280,603,'30%'],['photo','ph-w2',1400,788],['photo','ph-p5',788,1400]];
+const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
@@ -237,7 +235,7 @@ let L='zh',lit=false;
 const power=()=>{$('#hall').classList.toggle('on',lit);$('#power').textContent=T[L][lit?'off':'on'];$('#power').setAttribute('aria-pressed',lit)};
 function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;
  all.forEach(e=>e.textContent=T[l][e.dataset.k]);power();
- const N={shake:'a1',soup:'c1',blackout:'d1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
+ const N={shake:'a1',soup:'c1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
 
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
