@@ -201,8 +201,8 @@ footer{border-top:1px solid var(--line)}
 const $=s=>document.querySelector(s);
 const S=[['dog','s1','《寻狗启事》'],['bell','s2','《呼叫铃》'],['echo','s3','《那是昨天的》'],['loser','s4','《输家》'],['floor','s5','《同一层》'],['last','s6','《末班车》']];
 $('#stills').innerHTML=S.map(([f,k,n])=>`<figure><img src="img/${f}.webp" alt="" width="1280" height="612" loading="lazy"><figcaption data-k="${k}">${n}</figcaption></figure>`).join('');
-// 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。以后加摄影，在这里插入即可
-const R=[['shake','s-tom_collins',720,900],['soup','dog',1280,612,'72%'],['stations','stations',1536,1024,'95%'],['soup','echo',1280,612,'22%'],['shake','s-negroni',720,900],['blackout','hall-on',1920,1080,'50%'],['soup','last',1280,603,'30%'],['photo','ph-w2',1400,788],['photo','ph-p5',788,1400]];
+// 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。r-* 是统一调过冷调胶片色的缩略图，下面各板块用原图
+const R=[['shake','r-toddy',720,900],['soup','r-dog',1280,612,'72%'],['stations','r-stations',1350,900,'95%'],['photo','ph-w2',1400,788],['soup','r-echo',1280,612,'22%'],['blackout','r-hall',1600,900,'50%'],['soup','r-last',1280,603,'30%'],['photo','ph-p5',788,1400]];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 const all=[...document.querySelectorAll('[data-k]')];
