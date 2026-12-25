@@ -59,7 +59,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
-  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
+  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
  <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
  <div class="wrap"><div class="reel" id="reel"></div></div>
 </header>
@@ -116,6 +116,21 @@ button{font:500 16px var(--sans);cursor:pointer}
  <div><p class="d" data-k="d3">在网页里玩的恐怖游戏，规则怪谈题材。值班室、走廊、来电的那一刻，还有一个不该出现的黑影。</p></div></div>
  <div class="hall" id="hall"><img src="img/hall-dark.webp" alt="" loading="lazy"><img id="lit" src="img/hall-on.webp" alt="" loading="lazy"><button class="btn" id="power" type="button" aria-pressed="false" data-k="on">合上电闸</button></div>
  <div class="in trio"><figure><img src="img/play.webp" alt="" loading="lazy"><figcaption data-k="g1">游戏画面：值班室</figcaption></figure><figure><img src="img/lobby.webp" alt="" loading="lazy"><figcaption data-k="g2">场景：大堂</figcaption></figure><figure><img src="img/stairs.webp" alt="" loading="lazy"><figcaption data-k="g3">场景：楼梯间</figcaption></figure></div></section>
+
+<style>
+#yiwen{background:#0e1520;color:#f3e6cc}
+#yiwen .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
+#yiwen .st,#yiwen .count b{color:#d9b27a}#yiwen .cap{color:#b9ad97}
+#yiwen .btn{margin-top:28px;background:#d9b27a;color:#16120c}#yiwen .btn:hover{background:#f3e6cc}
+.scroll-card{display:block;max-width:400px;width:100%;box-shadow:0 22px 50px #000a}
+@media(max-width:700px){#yiwen .in{grid-template-columns:minmax(0,1fr)}#yiwen .scroll-card{order:2;justify-self:center;max-width:340px}}
+</style>
+<section class="sec" id="yiwen"><div class="in"><a class="scroll-card" href="https://play.caerum.top/" tabindex="-1" aria-hidden="true"><img src="img/yiwen.webp" alt="" width="909" height="1321" loading="lazy"></a>
+ <div><h2 data-k="y1">《异闻馆》</h2><p class="st" data-k="y2">可以玩</p>
+ <p class="d" style="margin-top:18px" data-k="y3">两则可以亲手改写的东方怪谈。</p>
+ <div class="count"><b>2</b><span data-k="y4">则怪谈，每则三到五分钟</span></div>
+ <p class="cap" data-k="y5">建议戴上耳机。</p>
+ <a class="btn" href="https://play.caerum.top/" data-k="y6">进馆</a></div></div></section>
 
 <style>
 #stations{background:#b9c6c2;color:#16211f}
@@ -208,6 +223,7 @@ setInterval(pick,150);pick()}
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
 th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
+y1:'หอเรื่องแปลก',y2:'เล่นได้แล้ว',y3:'เรื่องผีตะวันออกสองเรื่อง ที่คุณเปลี่ยนเรื่องได้ด้วยมือตัวเอง',y4:'เรื่อง เรื่องละสามถึงห้านาที',y5:'แนะนำให้ใส่หูฟัง',y6:'เข้าหอ',
 p0:'ภาพถ่าย',p1:'กรุงเทพฯ',p2:'ภาพถ่าย บันทึกต่อเนื่อง',p3:'นอกเวลางาน ก็ใช้ชีวิตอยู่ที่นี่',p4:'ดูวันอื่น ๆ ต่อ',
 n1:'คืนนี้ไม่อยู่บ้าน',n2:'เพิ่งเปิดตัว',n3:'วางมือถือเครื่องเดียวไว้กลางโต๊ะ เกมวงเหล้าที่เล่นด้วยกันได้ทั้งภาษาจีน ไทย และอังกฤษ',n4:'ใบ สามโหมด เลือกตามระดับที่ชอบ',n5:'เหล้าหรือน้ำอัดลมก็ได้',n6:'เล่นคืนนี้เลย',
 v1:'แอนิเมชันข้อมูล',v2:'รับทำตามสั่ง',v3:'เปลี่ยนตัวเลขที่เปลี่ยนไปตามเวลา ให้กลายเป็นอันดับที่ขยับได้ ใครแซงใคร เห็นได้ในทันที',v4:'ตัวอย่าง: อันดับเศรษฐกิจโลก 2001–2018',
@@ -218,6 +234,7 @@ d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบ�
 h:'สิ่งที่ใส่ใจเวลาทำงาน',h1:'ซ่อนความรู้สึกไว้ในรายละเอียด',h1p:'ไม่อธิบายมากเกินไป ไม่เร่งให้ใครซึ้ง เหลือที่ว่างไว้ให้คนดู',h2:'เรื่องต้องสมเหตุสมผลก่อน',h2p:'ไม่มีจุดหักมุมก็ได้ แต่ตัวละครและเหตุผลต้องไม่เสียไปเพราะมัน',h3:'ทำออกมาก่อน แล้วค่อย ๆ แก้',h3p:'เริ่มจากเวอร์ชันเล็กที่สุดที่ใช้ได้ เล่นได้ อ่านได้ แล้วเดินต่อด้วยเสียงตอบรับจริง',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า แอนิเมชันข้อมูล และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
 en:{name:'Caerum Studio',lead:'Lights still on.',
+y1:'Hall of Strange Tales',y2:'Playable',y3:'Two Eastern ghost stories you can rewrite with your own hands.',y4:'tales, three to five minutes each',y5:'Best with headphones.',y6:'Enter',
 p0:'Photos',p1:'Bangkok',p2:'Photography, ongoing',p3:'Outside of work, a life here too.',p4:'See more days',
 n1:'Not Home Tonight',n2:'Just launched',n3:'One phone in the middle of the table. A drinking game played in Chinese, Thai and English at once.',n4:'cards, three modes, pick your level',n5:'Alcohol or a soft drink, both count.',n6:'Play tonight',
 v1:'Data animation',v2:'Open for custom work',v3:'Numbers that change over time, turned into a moving ranking. Who overtakes whom, at a glance.',v4:'Sample: world economies ranked, 2001–2018',
