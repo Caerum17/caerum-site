@@ -47,6 +47,10 @@ button{font:500 16px var(--sans);cursor:pointer}
 .reel div{display:flex;gap:10px;padding-right:10px}
 .reel a{position:relative;flex:none;height:clamp(250px,33vw,460px);display:block;background:#22302f;overflow:hidden}
 .reel img{height:100%;width:auto;max-width:none;object-fit:cover}.reel .wide{aspect-ratio:1.12}.reel .wide img{width:100%}
+.reel img{filter:brightness(.3) saturate(.15);transition:filter .9s ease}
+.reel a.lit img,.reel a:focus-visible img{filter:none}
+.reel a.lit img{animation:lamp 1s ease-out}
+@keyframes lamp{0%{filter:brightness(.3) saturate(.15)}14%{filter:brightness(.85) saturate(.7)}22%{filter:brightness(.4) saturate(.3)}38%{filter:none}48%{filter:brightness(.75) saturate(.8)}62%,100%{filter:none}}
 .reel a:focus-visible{outline-offset:-4px}
 @keyframes reel{to{transform:translateX(-50%)}}
 @media(max-width:760px){.top nav{display:none}}
@@ -205,6 +209,15 @@ $('#stills').innerHTML=S.map(([f,k,n])=>`<figure><img src="img/${f}.webp" alt=""
 const R=[['shake','r-toddy',720,900],['soup','r-dog',1280,612,'72%'],['stations','r-stations',1350,900,'95%'],['photo','ph-w2',1400,788],['soup','r-echo',1280,612,'22%'],['blackout','r-hall',1600,900,'50%'],['soup','r-last',1280,603,'30%'],['photo','ph-p5',788,1400]];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
+// 亮灯：整条压暗，只有经过屏幕正中的那一格亮起；有鼠标时，停在哪格就亮哪格
+{const reel=$('#reel');let cur=null,hov=null,seen=true;
+const light=a=>{if(a===cur)return;if(cur)cur.classList.remove('lit');cur=a;if(a)a.classList.add('lit')};
+const pick=()=>{if(hov||!seen||document.hidden)return;const cx=innerWidth/2;for(const a of reel.querySelectorAll('a')){const r=a.getBoundingClientRect();if(r.left<=cx&&r.right>=cx){light(a);return}}};
+reel.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(a){hov=a;light(a)}else{hov=null;pick()}});
+reel.addEventListener('mouseleave',()=>{hov=null;pick()});
+reel.parentNode.addEventListener('scroll',pick,{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(reel);
+setInterval(pick,150);pick()}
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
 th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
