@@ -42,7 +42,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 .say{padding:clamp(36px,5.5vw,84px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) clamp(56px,7vw,104px)}
 .say h1{font-size:clamp(44px,8vw,116px);line-height:1.05;margin-left:-.03em}
 .say p{font-family:var(--serif);font-size:clamp(19px,2vw,28px);line-height:1.5;margin-top:clamp(16px,2vw,28px);color:#d5cfc2}
-.reel{display:flex;width:max-content;animation:reel 110s linear infinite}
+.reel{display:flex;width:max-content;animation:reel 80s linear infinite}
 .reel:hover,.reel:focus-within{animation-play-state:paused}
 .reel div{display:flex;gap:10px;padding-right:10px}
 .reel a{position:relative;flex:none;height:clamp(250px,33vw,460px);display:block;background:#22302f;overflow:hidden}
@@ -59,7 +59,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
-  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#soup" data-k="c1">海龟汤</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
+  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
  <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
  <div class="wrap"><div class="reel" id="reel"></div></div>
 </header>
@@ -99,17 +99,6 @@ button{font:500 16px var(--sans);cursor:pointer}
  <p class="cap" data-k="n5">喝酒或软饮都行。</p>
  <a class="btn" href="https://drink.caerum.top/tonight/" data-k="n6">今晚就玩</a></div></div></section>
 
-<style>
-#soup{background:var(--deep)}
-.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) clamp(12px,1.6vw,22px);margin-top:clamp(26px,3.4vw,48px)}
-.stills img{aspect-ratio:1280/612;object-fit:cover;background:#1a2425}
-.stills figcaption{font:600 clamp(16px,1.6vw,21px)/1.4 var(--serif);margin-top:10px}
-@media(max-width:520px){.stills{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sec" id="soup"><div class="in"><div class="head"><div><h2 data-k="c1">海龟汤</h2><p class="st" data-k="c2">持续创作中</p></div>
- <div><p class="d" data-k="c3">多人推理游戏：主持人讲一个不完整的故事，玩家靠提问拼出真相。这里的汤偏中长篇，线索要一块一块拿到，最后才看得清全貌。</p>
- <p class="w" data-k="c4">选出来的汤会找朋友试玩，再回头修改。</p></div></div>
- <div class="stills" id="stills"></div></div></section>
 
 <style>
 .hall{position:relative;background:#000;aspect-ratio:16/9;max-height:92vh;width:100%;overflow:hidden}
@@ -203,10 +192,8 @@ footer{border-top:1px solid var(--line)}
 <script>
 {
 const $=s=>document.querySelector(s);
-const S=[['dog','s1','《寻狗启事》'],['bell','s2','《呼叫铃》'],['echo','s3','《那是昨天的》'],['loser','s4','《输家》'],['floor','s5','《同一层》'],['last','s6','《末班车》']];
-$('#stills').innerHTML=S.map(([f,k,n])=>`<figure><img src="img/${f}.webp" alt="" width="1280" height="612" loading="lazy"><figcaption data-k="${k}">${n}</figcaption></figure>`).join('');
 // 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。r-* 是统一调过冷调胶片色的缩略图，下面各板块用原图
-const R=[['shake','r-toddy',720,900],['soup','r-dog',1280,612,'72%'],['stations','r-stations',1350,900,'95%'],['photo','ph-w2',1400,788],['soup','r-echo',1280,612,'22%'],['blackout','r-hall',1600,900,'50%'],['soup','r-last',1280,603,'30%'],['photo','ph-p5',788,1400]];
+const R=[['shake','r-toddy',720,900],['photo','ph-p5',788,1400],['stations','r-stations',1350,900,'95%'],['photo','ph-w2',1400,788],['blackout','r-hall',1600,900,'50%'],['photo','ph-p2',788,1400]];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,x])=>`<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" alt="" width="${w}" height="${h}"></a>`).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 // 亮灯：整条压暗，只有经过屏幕正中的那一格亮起；有鼠标时，停在哪格就亮哪格
@@ -227,8 +214,6 @@ v1:'แอนิเมชันข้อมูล',v2:'รับทำตาม�
 m2:'ช่องภาษาอังกฤษ อัปเดตต่อเนื่อง',m3:'ความเชื่อทางจิตวิทยาที่แพร่หลาย นำกลับไปตรวจกับงานวิจัยต้นฉบับอีกครั้ง',m4:'“คนเราใช้สมองแค่ 10%”',m5:'ดูบน YouTube',
 a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',a5:'แก้วที่เขย่าได้ แชร์ได้ทันที: โปสเตอร์ ข้อความหนึ่งประโยค และสแกนเพื่อเปิด',a6:'เครื่องดื่ม แต่ละแก้วมีโปสเตอร์ของตัวเอง',
 b1:'สองสถานี',b2:'กำลังเขียนนิยาย',b3:'นิยายต้นฉบับว่าด้วยความรู้สึกของคนเมือง เมื่อเขียนจบจะดัดแปลงเป็นบท แล้วสร้างเป็นหนังสั้น ตอนนี้กำลังขัดเกลาตัวละคร บทสนทนา และรายละเอียดเล็ก ๆ ในชีวิตประจำวัน',b4:'เขียนถึงความรัก แต่ไม่มีคำว่ารักเลยสักคำ',
-c1:'ซุปเต่า',c2:'กำลังเขียนต่อเนื่อง',c3:'เกมไขปริศนาแบบเล่นหลายคน ผู้ดำเนินเกมเล่าเรื่องที่ไม่ครบ ผู้เล่นถามคำถามเพื่อประกอบความจริง เรื่องของที่นี่ค่อนข้างยาว ต้องเก็บเบาะแสทีละชิ้น แล้วจึงเห็นภาพทั้งหมดในตอนท้าย',c4:'เรื่องที่คัดไว้จะชวนเพื่อนมาลองเล่น แล้วนำกลับมาแก้',
-s1:'ประกาศตามหาสุนัข',s2:'กริ่งเรียก',s3:'นั่นเป็นเสียงของเมื่อวาน',s4:'ผู้แพ้',s5:'ชั้นเดียวกัน',s6:'รถไฟขบวนสุดท้าย',
 d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบบที่เล่นได้ กำลังทำงานภาพ',d3:'เกมสยองขวัญที่เล่นบนเว็บ ว่าด้วยกฎประหลาดที่ต้องทำตาม มีห้องเวร ทางเดิน วินาทีที่ไฟกลับมา และเงาดำที่ไม่ควรอยู่ตรงนั้น',on:'สับสวิตช์เปิดไฟ',off:'ตัดไฟ',g1:'ภาพจากเกม: ห้องเวร',g2:'ฉาก: ล็อบบี้',g3:'ฉาก: บันได',
 h:'สิ่งที่ใส่ใจเวลาทำงาน',h1:'ซ่อนความรู้สึกไว้ในรายละเอียด',h1p:'ไม่อธิบายมากเกินไป ไม่เร่งให้ใครซึ้ง เหลือที่ว่างไว้ให้คนดู',h2:'เรื่องต้องสมเหตุสมผลก่อน',h2p:'ไม่มีจุดหักมุมก็ได้ แต่ตัวละครและเหตุผลต้องไม่เสียไปเพราะมัน',h3:'ทำออกมาก่อน แล้วค่อย ๆ แก้',h3p:'เริ่มจากเวอร์ชันเล็กที่สุดที่ใช้ได้ เล่นได้ อ่านได้ แล้วเดินต่อด้วยเสียงตอบรับจริง',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า แอนิเมชันข้อมูล และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
@@ -239,8 +224,6 @@ v1:'Data animation',v2:'Open for custom work',v3:'Numbers that change over time,
 m2:'English channel, ongoing',m3:'Popular psychology claims, taken back to the original studies and checked.',m4:'“We only use 10% of our brains.”',m5:'Watch on YouTube',
 a1:'Shake a Cup',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',a5:'The drink you shake can be shared as is: a poster, one line, and a code to scan.',a6:'drinks, each with its own poster',
 b1:'Two Stations',b2:'Novel in progress',b3:'An original novel about feelings in a big city. Once written, it becomes a script, then a short film. For now the work is on the characters, their everyday talk and the small details of living.',b4:'A story about love that never once says the word.',
-c1:'Turtle Soup',c2:'Ongoing',c3:'A group deduction game: the host tells an incomplete story, and players ask questions until the truth comes together. These run longer than usual, with clues earned piece by piece and the full picture only at the end.',c4:'The chosen ones are played with friends, then revised.',
-s1:'Lost Dog',s2:'The Call Bell',s3:'That Was Yesterday’s',s4:'The Loser',s5:'Same Floor',s6:'The Last Train',
 d1:'Blackout Apartment',d2:'Playable prototype, art in progress',d3:'A horror game played in the browser, built around strange rules you have to follow. A duty room, a corridor, the moment the power returns, and a shadow that should not be there.',on:'Switch the power on',off:'Cut the power',g1:'In game: the duty room',g2:'Scene: the lobby',g3:'Scene: the stairwell',
 h:'What matters when making things',h1:'Feeling stays in the details',h1p:'Not much explaining, and no pushing anyone to be moved. Some space is left for the viewer.',h2:'The story has to hold',h2p:'A twist is optional. Characters and logic never give way to one.',h3:'Make it first, then keep improving',h3p:'Start with the smallest version that can be used, played or read, and let real feedback lead.',
 t:'Make something together',tp:'Open to collaborations on film, stories, data animation and small tools. Please say what you want to make, a rough timeline and your budget.',cp:'Copy email',ok:'Copied',no:'Select the address to copy',pv:'Previous',nx:'Next'}};
@@ -248,7 +231,7 @@ let L='zh',lit=false;
 const power=()=>{$('#hall').classList.toggle('on',lit);$('#power').textContent=T[L][lit?'off':'on'];$('#power').setAttribute('aria-pressed',lit)};
 function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;
  all.forEach(e=>e.textContent=T[l][e.dataset.k]);power();
- const N={shake:'a1',soup:'c1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
+ const N={shake:'a1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
 
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
