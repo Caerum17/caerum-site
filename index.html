@@ -7,7 +7,7 @@
 <meta name="description" content="一个人的工作室，做故事、小工具和能玩的东西。">
 <link rel="canonical" href="https://www.caerum.top/">
 <meta property="og:type" content="website"><meta property="og:title" content="Caerum 工作室"><meta property="og:description" content="还亮着灯。">
-<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1214"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -38,7 +38,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 .lang{display:flex;margin-left:-12px}
 .lang button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink);min-height:44px;padding:0 12px;font-weight:400}
 .lang button[aria-pressed=true]{border-color:var(--red)}
-.top nav{display:flex;gap:26px;align-items:center}.top nav a{text-decoration:none;padding-block:9px}.top nav a:hover{color:var(--red)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.top nav a{text-decoration:none;padding-block:9px}.top nav a:hover{color:var(--red)}
 .say{padding:clamp(36px,5.5vw,84px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) clamp(56px,7vw,104px)}
 .say h1{font-size:clamp(44px,8vw,116px);line-height:1.05;margin-left:-.03em}
 .say p{font-family:var(--serif);font-size:clamp(19px,2vw,28px);line-height:1.5;margin-top:clamp(16px,2vw,28px);color:#d5cfc2}
@@ -59,7 +59,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
-  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
+  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#tonight" data-k="n1">《今晚不在家》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
  <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
  <div class="wrap"><div class="reel" id="reel"></div></div>
 </header>
@@ -72,33 +72,48 @@ button{font:500 16px var(--sans);cursor:pointer}
 .count{display:flex;align-items:baseline;gap:12px;margin-top:clamp(28px,3vw,44px)}.count b{font:600 clamp(48px,6vw,80px)/1 var(--serif);color:var(--red)}.count span{font-family:var(--serif);font-size:clamp(18px,1.8vw,22px)}
 .cap{color:var(--soft);font-size:15px;margin-top:10px;max-width:30em}
 #shake .btn{margin-top:28px}
-.flip{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end;background:#22302f;box-shadow:0 22px 50px #0009;overflow:hidden}
+.flip{position:relative;aspect-ratio:720/1248;max-width:380px;width:100%;justify-self:end;background:#22302f;box-shadow:0 22px 50px #0009;overflow:hidden}
 .flip img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
 .flip img.on{opacity:1}
-@media(max-width:700px){#shake .in{grid-template-columns:minmax(0,1fr)}.flip{justify-self:center;max-width:360px}}
+@media(max-width:700px){#shake .in{grid-template-columns:minmax(0,1fr)}.flip{justify-self:center;max-width:320px}}
 </style>
 <section class="sec" id="shake"><div class="in"><div><h2 data-k="a1">摇一杯</h2><p class="st" data-k="a2">已上线，持续完善</p>
  <p class="d" data-k="a3">给下班回家的人用的调酒手册。摇一下，决定今晚喝什么，再配一句说得出你心情的话。面向泰国人和在泰国生活的中国人，支持中文、泰语和英语。</p>
  <div class="count"><b>100</b><span data-k="a6">款酒，每款一张海报</span></div>
- <p class="cap" data-k="a5">摇出来的那杯，可以直接分享：海报、一句文案、扫码就能打开。</p>
+ <p class="cap" data-k="a5">配料和做法都印在海报上，喜欢哪杯就把哪张发给朋友。</p>
  <a class="btn" href="https://drink.caerum.top/" data-k="a4">打开摇一杯</a></div>
- <div class="flip" id="flip" aria-hidden="true"><img src="img/s-negroni.webp" alt="" width="720" height="900" loading="lazy"><img src="img/s-tom_collins.webp" alt="" width="720" height="900" loading="lazy"><img src="img/s-paloma.webp" alt="" width="720" height="900" loading="lazy"></div></div></section>
+ <div class="flip" id="flip" aria-hidden="true"><img data-f="negroni" src="img/press-negroni-zh.webp" alt="" width="720" height="1248" loading="lazy"><img data-f="tom_collins" src="img/press-tom_collins-zh.webp" alt="" width="720" height="1248" loading="lazy"><img data-f="paloma" src="img/press-paloma-zh.webp" alt="" width="720" height="1248" loading="lazy"></div></div></section>
 
 <style>
-#tonight{background:#1b1622}
+#tonight{background:#242222}
 #tonight .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
-#tonight .st{color:#f0b48f}#tonight .btn{margin-top:28px;background:#f0b48f}#tonight .btn:hover{background:var(--ink)}
-#tonight .count b{color:#f0b48f}
-.card{max-width:400px;width:100%;box-shadow:0 22px 50px #0009;border-radius:22px;overflow:hidden;transform:rotate(-2.5deg)}
+#tonight .st{color:#ff7ab8}#tonight .btn{margin-top:28px;background:#ff7ab8}#tonight .btn:hover{background:var(--ink)}
+#tonight .count b{color:#ff7ab8}
+.card{max-width:400px;width:100%;box-shadow:0 22px 50px #0009;transform:rotate(-2.5deg)}
 @media(max-width:700px){#tonight .in{grid-template-columns:minmax(0,1fr)}#tonight .card{order:2;justify-self:center;max-width:340px}}
 </style>
-<section class="sec" id="tonight"><div class="in"><figure class="card"><img src="img/tonight-ice.webp" alt="" width="846" height="950" loading="lazy"></figure>
- <div><h2 data-k="n1">《今晚不在家》</h2><p class="st" data-k="n2">刚上线</p>
+<section class="sec" id="tonight"><div class="in"><figure class="card"><img src="img/tonight-hero.webp" alt="" width="878" height="1300" loading="lazy"></figure>
+ <div><h2 data-k="n1">《今晚不在家》</h2><p class="st" data-k="n2">可以玩</p>
  <p class="d" style="margin-top:18px" data-k="n3">一台手机放在桌子中间，中文、泰语、英语一起玩的喝酒小游戏。</p>
- <div class="count"><b>60</b><span data-k="n4">张卡，三个场次，按尺度选</span></div>
- <p class="cap" data-k="n5">喝酒或软饮都行。</p>
+ <div class="count"><b>5</b><span data-k="n4">个小游戏，2 到 12 人一起玩</span></div>
+ <p class="cap" data-k="n5">输的人抽一张卡。破冰、暧昧、成人三个场次，后两场限 18 岁以上。喝酒或软饮都行。</p>
  <a class="btn" href="https://drink.caerum.top/tonight/" data-k="n6">今晚就玩</a></div></div></section>
 
+
+<style>
+#yiwen{background:#0e1520;color:#f3e6cc}
+#yiwen .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:center}
+#yiwen .st,#yiwen .count b{color:#d9b27a}#yiwen .cap{color:#b9ad97}
+#yiwen .btn{margin-top:28px;background:#d9b27a;color:#16120c}#yiwen .btn:hover{background:#f3e6cc}
+.scroll-card{display:block;order:2;justify-self:end;max-width:400px;width:100%;box-shadow:0 22px 50px #000a}
+@media(max-width:700px){#yiwen .in{grid-template-columns:minmax(0,1fr)}#yiwen .scroll-card{order:2;justify-self:center;max-width:340px}}
+</style>
+<section class="sec" id="yiwen"><div class="in"><a class="scroll-card" href="https://play.caerum.top/" tabindex="-1" aria-hidden="true"><img src="img/yiwen.webp" alt="" width="909" height="1321" loading="lazy"></a>
+ <div><h2 data-k="y1">《异闻馆》</h2><p class="st" data-k="y2">可以玩</p>
+ <p class="d" style="margin-top:18px" data-k="y3">两则可以亲手改写的东方怪谈。</p>
+ <div class="count"><b>2</b><span data-k="y4">则怪谈，每则三到五分钟</span></div>
+ <p class="cap" data-k="y5">建议戴上耳机。</p>
+ <a class="btn" href="https://play.caerum.top/" data-k="y6">进馆</a></div></div></section>
 
 <style>
 .hall{position:relative;background:#000;aspect-ratio:16/9;max-height:92vh;width:100%;overflow:hidden}
@@ -116,21 +131,6 @@ button{font:500 16px var(--sans);cursor:pointer}
  <div><p class="d" data-k="d3">在网页里玩的恐怖游戏，规则怪谈题材。值班室、走廊、来电的那一刻，还有一个不该出现的黑影。</p></div></div>
  <div class="hall" id="hall"><img src="img/hall-dark.webp" srcset="img/hall-dark-s.webp 960w, img/hall-dark.webp 1920w" sizes="100vw" decoding="async" alt="" loading="lazy"><img id="lit" src="img/hall-on.webp" srcset="img/hall-on-s.webp 960w, img/hall-on.webp 1920w" sizes="100vw" decoding="async" alt="" loading="lazy"><button class="btn" id="power" type="button" aria-pressed="false" data-k="on">合上电闸</button></div>
  <div class="in trio"><figure><img src="img/play.webp" srcset="img/play-s.webp 640w, img/play.webp 1280w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g1">游戏画面：值班室</figcaption></figure><figure><img src="img/lobby.webp" srcset="img/lobby-s.webp 640w, img/lobby.webp 1100w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g2">场景：大堂</figcaption></figure><figure><img src="img/stairs.webp" srcset="img/stairs-s.webp 640w, img/stairs.webp 1100w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g3">场景：楼梯间</figcaption></figure></div></section>
-
-<style>
-#yiwen{background:#0e1520;color:#f3e6cc}
-#yiwen .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
-#yiwen .st,#yiwen .count b{color:#d9b27a}#yiwen .cap{color:#b9ad97}
-#yiwen .btn{margin-top:28px;background:#d9b27a;color:#16120c}#yiwen .btn:hover{background:#f3e6cc}
-.scroll-card{display:block;max-width:400px;width:100%;box-shadow:0 22px 50px #000a}
-@media(max-width:700px){#yiwen .in{grid-template-columns:minmax(0,1fr)}#yiwen .scroll-card{order:2;justify-self:center;max-width:340px}}
-</style>
-<section class="sec" id="yiwen"><div class="in"><a class="scroll-card" href="https://play.caerum.top/" tabindex="-1" aria-hidden="true"><img src="img/yiwen.webp" alt="" width="909" height="1321" loading="lazy"></a>
- <div><h2 data-k="y1">《异闻馆》</h2><p class="st" data-k="y2">可以玩</p>
- <p class="d" style="margin-top:18px" data-k="y3">两则可以亲手改写的东方怪谈。</p>
- <div class="count"><b>2</b><span data-k="y4">则怪谈，每则三到五分钟</span></div>
- <p class="cap" data-k="y5">建议戴上耳机。</p>
- <a class="btn" href="https://play.caerum.top/" data-k="y6">进馆</a></div></div></section>
 
 <style>
 #stations{background:#b9c6c2;color:#16211f}
@@ -177,22 +177,14 @@ button{font:500 16px var(--sans);cursor:pointer}
 </main>
 
 <style>
-.how{background:#8d4a45}
-.how ul{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.how li{border-top:1px solid #d9a598;padding-top:16px}.how h3{font-size:21px;line-height:1.45}.how li p{margin-top:8px}
-@media(max-width:640px){.how ul{grid-template-columns:minmax(0,1fr)}}
 .mail{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
 .mail a{font:600 clamp(21px,2.8vw,36px)/1.4 var(--serif);text-decoration-color:var(--red);text-underline-offset:.25em;text-decoration-thickness:2px}
 footer{background:var(--deep);padding-block:clamp(32px,4vw,56px)}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline}
 footer b{font:600 24px var(--serif)}footer p{color:var(--soft);font-size:15px}
 </style>
-<section class="how sec"><div class="in"><h2 data-k="h">做东西时在意的事</h2><ul>
- <li><h3 data-k="h1">情绪藏在细节里</h3><p data-k="h1p">不解释太多，也不催人感动。留一点空白给看的人。</p></li>
- <li><h3 data-k="h2">故事先要站得住</h3><p data-k="h2p">反转可以没有，人物和逻辑不能为它让路。</p></li>
- <li><h3 data-k="h3">先做出来，再慢慢改</h3><p data-k="h3p">从能用、能玩、能读的最小版本开始，靠真实反馈往下走。</p></li></ul></div></section>
 <style>
-#contact{background:var(--deep)}
+#contact{background:var(--bg)}
 #contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 #contact img{aspect-ratio:1;object-fit:cover}
 #contact .mail a{font-size:clamp(21px,2.3vw,30px)}
@@ -208,7 +200,7 @@ footer{border-top:1px solid var(--line)}
 {
 const $=s=>document.querySelector(s);
 // 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。r-* 是统一调过冷调胶片色的缩略图，下面各板块用原图
-const R=[['shake','r-toddy',720,900,400],['photo','r-p5',518,920,282],['stations','r-stations',1350,900,750,'95%'],['photo','r-w2',1400,788,888],['blackout','r-hall',1600,900,889,'50%'],['photo','r-p2',518,920,282]];
+const R=[['shake','r-press',784,900,400],['photo','r-p5',518,920,282],['stations','r-stations',1350,900,750,'95%'],['tonight','r-tonight',608,900,400],['photo','r-w2',1400,788,888],['blackout','r-hall',1600,900,889,'50%'],['yiwen','r-yiwen',619,900,400],['photo','r-p2',518,920,282]];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,sw,x],n)=>{const a=x?1.12:w/h,z=`(max-width:757px) ${Math.round(250*a)}px, (max-width:1394px) calc(33vw * ${a.toFixed(3)}), ${Math.round(460*a)}px`;return `<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" srcset="img/${f}-s.webp ${sw}w, img/${f}.webp ${w}w" sizes="${z}" alt="" width="${w}" height="${h}" decoding="async"${c||n>2?' loading="lazy"':''}></a>`}).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 // 亮灯：整条压暗，只有经过屏幕正中的那一格亮起；有鼠标时，停在哪格就亮哪格
@@ -225,35 +217,36 @@ const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:
 th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
 y1:'หอเรื่องแปลก',y2:'เล่นได้แล้ว',y3:'เรื่องผีตะวันออกสองเรื่อง ที่คุณเปลี่ยนเรื่องได้ด้วยมือตัวเอง',y4:'เรื่อง เรื่องละสามถึงห้านาที',y5:'แนะนำให้ใส่หูฟัง',y6:'เข้าหอ',
 p0:'ภาพถ่าย',p1:'กรุงเทพฯ',p2:'ภาพถ่าย บันทึกต่อเนื่อง',p3:'นอกเวลางาน ก็ใช้ชีวิตอยู่ที่นี่',p4:'ดูวันอื่น ๆ ต่อ',
-n1:'คืนนี้ไม่อยู่บ้าน',n2:'เพิ่งเปิดตัว',n3:'วางมือถือเครื่องเดียวไว้กลางโต๊ะ เกมวงเหล้าที่เล่นด้วยกันได้ทั้งภาษาจีน ไทย และอังกฤษ',n4:'ใบ สามโหมด เลือกตามระดับที่ชอบ',n5:'เหล้าหรือน้ำอัดลมก็ได้',n6:'เล่นคืนนี้เลย',
+n1:'คืนนี้ไม่อยู่บ้าน',n2:'เล่นได้แล้ว',n3:'วางมือถือเครื่องเดียวไว้กลางโต๊ะ เกมวงเหล้าที่เล่นด้วยกันได้ทั้งภาษาจีน ไทย และอังกฤษ',n4:'เกมย่อย เล่นพร้อมกันได้ 2 ถึง 12 คน',n5:'คนแพ้จั่วการ์ดหนึ่งใบ มีสามโหมด: ปาร์ตี้ จีบกัน และผู้ใหญ่ สองโหมดหลังสำหรับอายุ 18 ปีขึ้นไป เหล้าหรือน้ำอัดลมก็ได้',n6:'เล่นคืนนี้เลย',
 v1:'แอนิเมชันข้อมูล',v2:'รับทำตามสั่ง',v3:'เปลี่ยนตัวเลขที่เปลี่ยนไปตามเวลา ให้กลายเป็นอันดับที่ขยับได้ ใครแซงใคร เห็นได้ในทันที',v4:'ตัวอย่าง: อันดับเศรษฐกิจโลก 2001–2018',
 m2:'ช่องภาษาอังกฤษ อัปเดตต่อเนื่อง',m3:'ความเชื่อทางจิตวิทยาที่แพร่หลาย นำกลับไปตรวจกับงานวิจัยต้นฉบับอีกครั้ง',m4:'“คนเราใช้สมองแค่ 10%”',m5:'ดูบน YouTube',
-a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',a5:'แก้วที่เขย่าได้ แชร์ได้ทันที: โปสเตอร์ ข้อความหนึ่งประโยค และสแกนเพื่อเปิด',a6:'เครื่องดื่ม แต่ละแก้วมีโปสเตอร์ของตัวเอง',
+a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',a5:'ส่วนผสมและวิธีทำอยู่บนโปสเตอร์แล้ว ชอบแก้วไหนก็ส่งใบนั้นให้เพื่อนได้เลย',a6:'เครื่องดื่ม แต่ละแก้วมีโปสเตอร์ของตัวเอง',
 b1:'สองสถานี',b2:'กำลังเขียนนิยาย',b3:'นิยายต้นฉบับว่าด้วยความรู้สึกของคนเมือง เมื่อเขียนจบจะดัดแปลงเป็นบท แล้วสร้างเป็นหนังสั้น ตอนนี้กำลังขัดเกลาตัวละคร บทสนทนา และรายละเอียดเล็ก ๆ ในชีวิตประจำวัน',b4:'เขียนถึงความรัก แต่ไม่มีคำว่ารักเลยสักคำ',
 d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบบที่เล่นได้ กำลังทำงานภาพ',d3:'เกมสยองขวัญที่เล่นบนเว็บ ว่าด้วยกฎประหลาดที่ต้องทำตาม มีห้องเวร ทางเดิน วินาทีที่ไฟกลับมา และเงาดำที่ไม่ควรอยู่ตรงนั้น',on:'สับสวิตช์เปิดไฟ',off:'ตัดไฟ',g1:'ภาพจากเกม: ห้องเวร',g2:'ฉาก: ล็อบบี้',g3:'ฉาก: บันได',
-h:'สิ่งที่ใส่ใจเวลาทำงาน',h1:'ซ่อนความรู้สึกไว้ในรายละเอียด',h1p:'ไม่อธิบายมากเกินไป ไม่เร่งให้ใครซึ้ง เหลือที่ว่างไว้ให้คนดู',h2:'เรื่องต้องสมเหตุสมผลก่อน',h2p:'ไม่มีจุดหักมุมก็ได้ แต่ตัวละครและเหตุผลต้องไม่เสียไปเพราะมัน',h3:'ทำออกมาก่อน แล้วค่อย ๆ แก้',h3p:'เริ่มจากเวอร์ชันเล็กที่สุดที่ใช้ได้ เล่นได้ อ่านได้ แล้วเดินต่อด้วยเสียงตอบรับจริง',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า แอนิเมชันข้อมูล และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
 en:{name:'Caerum Studio',lead:'Lights still on.',
 y1:'Hall of Strange Tales',y2:'Playable',y3:'Two Eastern ghost stories you can rewrite with your own hands.',y4:'tales, three to five minutes each',y5:'Best with headphones.',y6:'Enter',
 p0:'Photos',p1:'Bangkok',p2:'Photography, ongoing',p3:'Outside of work, a life here too.',p4:'See more days',
-n1:'Not Home Tonight',n2:'Just launched',n3:'One phone in the middle of the table. A drinking game played in Chinese, Thai and English at once.',n4:'cards, three modes, pick your level',n5:'Alcohol or a soft drink, both count.',n6:'Play tonight',
+n1:'Not Home Tonight',n2:'Playable',n3:'One phone in the middle of the table. A drinking game played in Chinese, Thai and English at once.',n4:'mini games, for 2 to 12 people',n5:'The loser draws a card. Three modes: Ice, Flirt and After Dark, the last two 18+. Alcohol or a soft drink, both count.',n6:'Play tonight',
 v1:'Data animation',v2:'Open for custom work',v3:'Numbers that change over time, turned into a moving ranking. Who overtakes whom, at a glance.',v4:'Sample: world economies ranked, 2001–2018',
 m2:'English channel, ongoing',m3:'Popular psychology claims, taken back to the original studies and checked.',m4:'“We only use 10% of our brains.”',m5:'Watch on YouTube',
-a1:'Shake a Cup',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',a5:'The drink you shake can be shared as is: a poster, one line, and a code to scan.',a6:'drinks, each with its own poster',
+a1:'Shake One',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',a5:'Ingredients and steps are printed on the poster. Send a friend the one you like.',a6:'drinks, each with its own poster',
 b1:'Two Stations',b2:'Novel in progress',b3:'An original novel about feelings in a big city. Once written, it becomes a script, then a short film. For now the work is on the characters, their everyday talk and the small details of living.',b4:'A story about love that never once says the word.',
 d1:'Blackout Apartment',d2:'Playable prototype, art in progress',d3:'A horror game played in the browser, built around strange rules you have to follow. A duty room, a corridor, the moment the power returns, and a shadow that should not be there.',on:'Switch the power on',off:'Cut the power',g1:'In game: the duty room',g2:'Scene: the lobby',g3:'Scene: the stairwell',
-h:'What matters when making things',h1:'Feeling stays in the details',h1p:'Not much explaining, and no pushing anyone to be moved. Some space is left for the viewer.',h2:'The story has to hold',h2p:'A twist is optional. Characters and logic never give way to one.',h3:'Make it first, then keep improving',h3p:'Start with the smallest version that can be used, played or read, and let real feedback lead.',
 t:'Make something together',tp:'Open to collaborations on film, stories, data animation and small tools. Please say what you want to make, a rough timeline and your budget.',cp:'Copy email',ok:'Copied',no:'Select the address to copy',pv:'Previous',nx:'Next'}};
 let L='zh',lit=false;
 const power=()=>{$('#hall').classList.toggle('on',lit);$('#power').textContent=T[L][lit?'off':'on'];$('#power').setAttribute('aria-pressed',lit)};
-function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;
+function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;document.title=T[l].name;
+ document.querySelectorAll('[data-f]').forEach(i=>{const u=`img/press-${i.dataset.f}-${l}.webp`;if(i.getAttribute('src')!==u)i.src=u});
  all.forEach(e=>e.textContent=T[l][e.dataset.k]);power();
- const N={shake:'a1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
+ const N={shake:'a1',tonight:'n1',yiwen:'y1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
 
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
 let saved=null;try{saved=localStorage.getItem('caerum-lang')}catch{}
-set(fromHash()||(T[saved]?saved:'zh'));
+// 没选过语言时跟随手机语言，中泰英以外用英文
+const guess=()=>{for(const x of navigator.languages||[navigator.language||'']){const k=x.slice(0,2).toLowerCase();if(T[k])return k}return 'en'};
+set(fromHash()||(T[saved]?saved:guess()));
 addEventListener('hashchange',()=>{const l=fromHash();if(l)set(l)});
 $('.lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;set(l);try{localStorage.setItem('caerum-lang',l)}catch{}history.replaceState(null,'','#'+l)});
 $('#power').addEventListener('click',()=>{lit=!lit;power()});
