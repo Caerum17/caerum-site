@@ -7,7 +7,7 @@
 <meta name="description" content="一个人的工作室，做故事、小工具和能玩的东西。">
 <link rel="canonical" href="https://www.caerum.top/">
 <meta property="og:type" content="website"><meta property="og:title" content="Caerum 工作室"><meta property="og:description" content="还亮着灯。">
-<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1214"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -59,7 +59,7 @@ button{font:500 16px var(--sans);cursor:pointer}
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
-  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#tonight" data-k="n1">《今晚不在家》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#stations" data-k="b1">《两站》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
+  <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#tonight" data-k="n1">《今晚不在家》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
  <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
  <div class="wrap"><div class="reel" id="reel"></div></div>
 </header>
@@ -133,22 +133,6 @@ button{font:500 16px var(--sans);cursor:pointer}
  <div class="in trio"><figure><img src="img/play.webp" srcset="img/play-s.webp 640w, img/play.webp 1280w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g1">游戏画面：值班室</figcaption></figure><figure><img src="img/lobby.webp" srcset="img/lobby-s.webp 640w, img/lobby.webp 1100w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g2">场景：大堂</figcaption></figure><figure><img src="img/stairs.webp" srcset="img/stairs-s.webp 640w, img/stairs.webp 1100w" sizes="(max-width:640px) 100vw, 33vw" decoding="async" alt="" loading="lazy"><figcaption data-k="g3">场景：楼梯间</figcaption></figure></div></section>
 
 <style>
-#stations{background:#b9c6c2;color:#16211f}
-#stations .st{color:#8c3526}#stations .w{color:#3d4c49}
-#stations h2{font-size:clamp(46px,8vw,112px);line-height:1.1;margin-left:-.04em}
-.line{display:flex;align-items:center;margin-block:clamp(26px,4vw,56px)}
-.frame{margin-bottom:clamp(26px,4vw,56px);background:#9fb0ab}
-.frame img{aspect-ratio:3/2;object-fit:cover}
-#stations .q{font:600 clamp(20px,2.2vw,30px)/1.5 var(--serif);margin-top:clamp(18px,2.4vw,30px)}
-.line i{flex:1;height:4px;background:#5f736e}.line b{width:22px;height:22px;border-radius:50%;border:5px solid #8c3526;background:#b9c6c2}.line i:nth-child(3){flex:3;background:#8c3526}
-</style>
-<section class="sec" id="stations"><div class="in"><h2 data-k="b1">《两站》</h2><p class="st" data-k="b2">小说创作中</p>
- <div class="line" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></div>
- <figure class="frame"><img src="img/stations.webp" srcset="img/stations-s.webp 800w, img/stations.webp 1536w" sizes="(max-width:1240px) 100vw, 1240px" decoding="async" alt="" width="1536" height="1024" loading="lazy"></figure>
- <p class="d" data-k="b3">一部原创都市情感小说。写完之后改成剧本，再做成短片。现在还在打磨人物、日常对话和生活里的小细节。</p>
- <p class="q" data-k="b4">写爱，但一句爱都不写。</p></div></section>
-
-<style>
 #race{background:var(--deep)}
 .clip{margin-top:clamp(26px,3.4vw,48px);background:#0b0f12;aspect-ratio:16/9}
 .clip video{display:block;width:100%;height:100%}
@@ -200,7 +184,7 @@ footer{border-top:1px solid var(--line)}
 {
 const $=s=>document.querySelector(s);
 // 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。r-* 是统一调过冷调胶片色的缩略图，下面各板块用原图
-const R=[['shake','r-press',784,900,400],['photo','r-p5',518,920,282],['stations','r-stations',1350,900,750,'95%'],['tonight','r-tonight',608,900,400],['photo','r-w2',1400,788,888],['blackout','r-hall',1600,900,889,'50%'],['yiwen','r-yiwen',619,900,400],['photo','r-p2',518,920,282]];
+const R=[['shake','r-press',784,900,400],['photo','r-p5',518,920,282],['tonight','r-tonight',608,900,400],['photo','r-w2',1400,788,888],['blackout','r-hall',1600,900,889,'50%'],['yiwen','r-yiwen',619,900,400],['photo','r-p2',518,920,282]];
 const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,sw,x],n)=>{const a=x?1.12:w/h,z=`(max-width:757px) ${Math.round(250*a)}px, (max-width:1394px) calc(33vw * ${a.toFixed(3)}), ${Math.round(460*a)}px`;return `<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" srcset="img/${f}-s.webp ${sw}w, img/${f}.webp ${w}w" sizes="${z}" alt="" width="${w}" height="${h}" decoding="async"${c||n>2?' loading="lazy"':''}></a>`}).join('')+'</div>';
 $('#reel').innerHTML=strip(0)+strip(1);
 // 亮灯：整条压暗，只有经过屏幕正中的那一格亮起；有鼠标时，停在哪格就亮哪格
@@ -221,7 +205,6 @@ n1:'คืนนี้ไม่อยู่บ้าน',n2:'เล่นได�
 v1:'แอนิเมชันข้อมูล',v2:'รับทำตามสั่ง',v3:'เปลี่ยนตัวเลขที่เปลี่ยนไปตามเวลา ให้กลายเป็นอันดับที่ขยับได้ ใครแซงใคร เห็นได้ในทันที',v4:'ตัวอย่าง: อันดับเศรษฐกิจโลก 2001–2018',
 m2:'ช่องภาษาอังกฤษ อัปเดตต่อเนื่อง',m3:'ความเชื่อทางจิตวิทยาที่แพร่หลาย นำกลับไปตรวจกับงานวิจัยต้นฉบับอีกครั้ง',m4:'“คนเราใช้สมองแค่ 10%”',m5:'ดูบน YouTube',
 a1:'เขย่าสักแก้ว',a2:'เปิดให้ใช้แล้ว และยังปรับปรุงต่อเนื่อง',a3:'คู่มือชงค็อกเทลที่บ้านสำหรับคนเพิ่งเลิกงาน เขย่าหนึ่งครั้งเพื่อเลือกแก้วของคืนนี้ พร้อมข้อความสั้น ๆ ที่ตรงกับใจ ทำเพื่อคนไทยและคนจีนที่อยู่ในไทย ใช้ได้ทั้งภาษาจีน ไทย และอังกฤษ',a4:'เปิดเว็บแอป',a5:'ส่วนผสมและวิธีทำอยู่บนโปสเตอร์แล้ว ชอบแก้วไหนก็ส่งใบนั้นให้เพื่อนได้เลย',a6:'เครื่องดื่ม แต่ละแก้วมีโปสเตอร์ของตัวเอง',
-b1:'สองสถานี',b2:'กำลังเขียนนิยาย',b3:'นิยายต้นฉบับว่าด้วยความรู้สึกของคนเมือง เมื่อเขียนจบจะดัดแปลงเป็นบท แล้วสร้างเป็นหนังสั้น ตอนนี้กำลังขัดเกลาตัวละคร บทสนทนา และรายละเอียดเล็ก ๆ ในชีวิตประจำวัน',b4:'เขียนถึงความรัก แต่ไม่มีคำว่ารักเลยสักคำ',
 d1:'อพาร์ตเมนต์ไฟดับ',d2:'มีต้นแบบที่เล่นได้ กำลังทำงานภาพ',d3:'เกมสยองขวัญที่เล่นบนเว็บ ว่าด้วยกฎประหลาดที่ต้องทำตาม มีห้องเวร ทางเดิน วินาทีที่ไฟกลับมา และเงาดำที่ไม่ควรอยู่ตรงนั้น',on:'สับสวิตช์เปิดไฟ',off:'ตัดไฟ',g1:'ภาพจากเกม: ห้องเวร',g2:'ฉาก: ล็อบบี้',g3:'ฉาก: บันได',
 t:'มาทำอะไรด้วยกัน',tp:'ยินดีคุยเรื่องความร่วมมือด้านภาพเคลื่อนไหว เรื่องเล่า แอนิเมชันข้อมูล และเครื่องมือเล็ก ๆ กรุณาเขียนบอกว่าอยากทำอะไร ช่วงเวลาคร่าว ๆ และงบประมาณ',cp:'คัดลอกอีเมล',ok:'คัดลอกแล้ว',no:'เลือกอีเมลเพื่อคัดลอก',pv:'ก่อนหน้า',nx:'ถัดไป'},
 en:{name:'Caerum Studio',lead:'Lights still on.',
@@ -231,7 +214,6 @@ n1:'Not Home Tonight',n2:'Playable',n3:'One phone in the middle of the table. A 
 v1:'Data animation',v2:'Open for custom work',v3:'Numbers that change over time, turned into a moving ranking. Who overtakes whom, at a glance.',v4:'Sample: world economies ranked, 2001–2018',
 m2:'English channel, ongoing',m3:'Popular psychology claims, taken back to the original studies and checked.',m4:'“We only use 10% of our brains.”',m5:'Watch on YouTube',
 a1:'Shake One',a2:'Live, still being improved',a3:'A home cocktail handbook for people just back from work. Shake to decide tonight’s drink, and get a line that fits your mood. Made for Thai people and Chinese people living in Thailand, in Chinese, Thai and English.',a4:'Open the app',a5:'Ingredients and steps are printed on the poster. Send a friend the one you like.',a6:'drinks, each with its own poster',
-b1:'Two Stations',b2:'Novel in progress',b3:'An original novel about feelings in a big city. Once written, it becomes a script, then a short film. For now the work is on the characters, their everyday talk and the small details of living.',b4:'A story about love that never once says the word.',
 d1:'Blackout Apartment',d2:'Playable prototype, art in progress',d3:'A horror game played in the browser, built around strange rules you have to follow. A duty room, a corridor, the moment the power returns, and a shadow that should not be there.',on:'Switch the power on',off:'Cut the power',g1:'In game: the duty room',g2:'Scene: the lobby',g3:'Scene: the stairwell',
 t:'Make something together',tp:'Open to collaborations on film, stories, data animation and small tools. Please say what you want to make, a rough timeline and your budget.',cp:'Copy email',ok:'Copied',no:'Select the address to copy',pv:'Previous',nx:'Next'}};
 let L='zh',lit=false;
@@ -239,7 +221,7 @@ const power=()=>{$('#hall').classList.toggle('on',lit);$('#power').textContent=T
 function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;document.title=T[l].name;
  document.querySelectorAll('[data-f]').forEach(i=>{const u=`img/press-${i.dataset.f}-${l}.webp`;if(i.getAttribute('src')!==u)i.src=u});
  all.forEach(e=>e.textContent=T[l][e.dataset.k]);power();
- const N={shake:'a1',tonight:'n1',yiwen:'y1',blackout:'d1',stations:'b1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
+ const N={shake:'a1',tonight:'n1',yiwen:'y1',blackout:'d1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
 
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
