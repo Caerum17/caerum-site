@@ -7,7 +7,7 @@
 <meta name="description" content="一个人的工作室，做故事、小工具和能玩的东西。">
 <link rel="canonical" href="https://www.caerum.top/">
 <meta property="og:type" content="website"><meta property="og:title" content="Caerum 工作室"><meta property="og:description" content="还亮着灯。">
-<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://www.caerum.top/"><meta property="og:image" content="https://www.caerum.top/img/og.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1214"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -42,26 +42,31 @@ button{font:500 16px var(--sans);cursor:pointer}
 .say{padding:clamp(36px,5.5vw,84px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) clamp(56px,7vw,104px)}
 .say h1{font-size:clamp(44px,8vw,116px);line-height:1.05;margin-left:-.03em}
 .say p{font-family:var(--serif);font-size:clamp(19px,2vw,28px);line-height:1.5;margin-top:clamp(16px,2vw,28px);color:#d5cfc2}
-.reel{display:flex;width:max-content;animation:reel 80s linear infinite}
-.reel:hover,.reel:focus-within{animation-play-state:paused}
-.reel div{display:flex;gap:10px;padding-right:10px}
-.reel a{position:relative;flex:none;height:clamp(250px,33vw,460px);display:block;background:#22302f;overflow:hidden}
-.reel img{height:100%;width:auto;max-width:none;object-fit:cover}.reel .wide{aspect-ratio:1.12}.reel .wide img{width:100%}
-.reel img{filter:brightness(.3) saturate(.15);transition:filter .9s ease}
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.reel a{text-decoration:none;display:block}
+.reel span{display:block;overflow:hidden;background:#22302f}
+.reel img{aspect-ratio:4/5;object-fit:cover;filter:brightness(.45) saturate(.5);transition:filter .9s ease}
 .reel a.lit img,.reel a:focus-visible img{filter:none}
 .reel a.lit img{animation:lamp 1s ease-out}
-@keyframes lamp{0%{filter:brightness(.3) saturate(.15)}14%{filter:brightness(.85) saturate(.7)}22%{filter:brightness(.4) saturate(.3)}38%{filter:none}48%{filter:brightness(.75) saturate(.8)}62%,100%{filter:none}}
+.reel b{display:block;font:400 15px/1.5 var(--sans);color:var(--soft);padding:10px 14px 16px;transition:color .9s ease}
+.reel a.lit b,.reel a:focus-visible b{color:var(--ink)}
+@keyframes lamp{0%{filter:brightness(.45) saturate(.5)}14%{filter:brightness(.85) saturate(.7)}22%{filter:brightness(.5) saturate(.5)}38%{filter:none}48%{filter:brightness(.75) saturate(.8)}62%,100%{filter:none}}
 .reel a:focus-visible{outline-offset:-4px}
-@keyframes reel{to{transform:translateX(-50%)}}
+@media(max-width:760px){.reel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reel b{padding:8px 12px 12px}}
 @media(max-width:760px){.top nav{display:none}}
-@media(prefers-reduced-motion:reduce){.hero .wrap{overflow-x:auto}.reel div+div{display:none}}
+@media(prefers-reduced-motion:reduce){.reel img{filter:none}}
 </style>
 <header class="hero">
  <div class="top"><div class="lang" role="group" aria-label="Language / 语言 / ภาษา">
   <button id="l-zh" data-l="zh" aria-pressed="true" lang="zh-Hans">中文</button><button id="l-th" data-l="th" aria-pressed="false" lang="th">ไทย</button><button id="l-en" data-l="en" aria-pressed="false" lang="en">English</button></div>
   <nav><a href="#shake" data-k="a1">摇一杯</a><a href="#tonight" data-k="n1">《今晚不在家》</a><a href="#yiwen" data-k="y1">《异闻馆》</a><a href="#blackout" data-k="d1">《停电公寓》</a><a href="#photo" data-k="p0">摄影</a></nav></div>
  <div class="say"><h1 data-k="name">Caerum 工作室</h1><p data-k="lead">还亮着灯。</p></div>
- <div class="wrap"><div class="reel" id="reel"></div></div>
+ <div class="wrap"><div class="reel" id="reel">
+  <a href="#shake"><span><img src="img/t-shake.webp" srcset="img/t-shake-s.webp 400w, img/t-shake.webp 720w" sizes="(max-width:760px) 50vw, 25vw" alt="" width="720" height="900" decoding="async"></span><b data-k="a1">摇一杯</b></a>
+  <a href="#tonight"><span><img src="img/t-tonight.webp" srcset="img/t-tonight-s.webp 400w, img/t-tonight.webp 720w" sizes="(max-width:760px) 50vw, 25vw" alt="" width="720" height="900" decoding="async"></span><b data-k="n1">《今晚不在家》</b></a>
+  <a href="#yiwen"><span><img src="img/t-yiwen.webp" srcset="img/t-yiwen-s.webp 400w, img/t-yiwen.webp 720w" sizes="(max-width:760px) 50vw, 25vw" alt="" width="720" height="900" decoding="async"></span><b data-k="y1">《异闻馆》</b></a>
+  <a href="#blackout"><span><img src="img/t-blackout.webp" srcset="img/t-blackout-s.webp 400w, img/t-blackout.webp 720w" sizes="(max-width:760px) 50vw, 25vw" alt="" width="720" height="900" decoding="async"></span><b data-k="d1">《停电公寓》</b></a>
+ </div></div>
 </header>
 
 
@@ -183,19 +188,11 @@ footer{border-top:1px solid var(--line)}
 <script>
 {
 const $=s=>document.querySelector(s);
-// 首屏胶片带：[项目锚点, 图片, 宽, 高, 横图裁切位置]。r-* 是统一调过冷调胶片色的缩略图，下面各板块用原图
-const R=[['shake','r-press',784,900,400],['photo','r-p5',518,920,282],['tonight','r-tonight',608,900,400],['photo','r-w2',1400,788,888],['blackout','r-hall',1600,900,889,'50%'],['yiwen','r-yiwen',619,900,400],['photo','r-p2',518,920,282]];
-const strip=c=>`<div${c?' aria-hidden="true" inert':''}>`+R.map(([id,f,w,h,sw,x],n)=>{const a=x?1.12:w/h,z=`(max-width:757px) ${Math.round(250*a)}px, (max-width:1394px) calc(33vw * ${a.toFixed(3)}), ${Math.round(460*a)}px`;return `<a href="#${id}" data-p="${id}"${x?' class="wide"':''}><img${x?` style="object-position:${x} 50%"`:''} src="img/${f}.webp" srcset="img/${f}-s.webp ${sw}w, img/${f}.webp ${w}w" sizes="${z}" alt="" width="${w}" height="${h}" decoding="async"${c||n>2?' loading="lazy"':''}></a>`}).join('')+'</div>';
-$('#reel').innerHTML=strip(0)+strip(1);
-// 亮灯：整条压暗，只有经过屏幕正中的那一格亮起；有鼠标时，停在哪格就亮哪格
-{const reel=$('#reel');let cur=null,hov=null,seen=true;
-const light=a=>{if(a===cur)return;if(cur)cur.classList.remove('lit');cur=a;if(a)a.classList.add('lit')};
-const pick=()=>{if(hov||!seen||document.hidden)return;const cx=innerWidth/2;for(const a of reel.querySelectorAll('a')){const r=a.getBoundingClientRect();if(r.left<=cx&&r.right>=cx){light(a);return}}};
-reel.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(a){hov=a;light(a)}else{hov=null;pick()}});
-reel.addEventListener('mouseleave',()=>{hov=null;pick()});
-reel.parentNode.addEventListener('scroll',pick,{passive:true});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(reel);
-setInterval(pick,150);pick()}
+// 首屏四张作品图：img/t-*，统一 4:5、画面无字、亮度色调一致。轮流亮灯；有鼠标时，停在哪张就亮哪张
+{const as=[...document.querySelectorAll('#reel a')];let k=0,hov=false;
+const light=a=>as.forEach(e=>e.classList.toggle('lit',e===a));light(as[0]);
+as.forEach((a,n)=>{a.addEventListener('mouseenter',()=>{hov=true;k=n;light(a)});a.addEventListener('mouseleave',()=>{hov=false})});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(hov||document.hidden)return;k=(k+1)%as.length;light(as[k])},3200)}
 const all=[...document.querySelectorAll('[data-k]')];
 const T={zh:{...Object.fromEntries(all.map(e=>[e.dataset.k,e.textContent])),off:'拉下电闸',ok:'已复制',no:'请手动选中邮箱复制',pv:'上一张',nx:'下一张'},
 th:{name:'Caerum Studio',lead:'ไฟยังเปิดอยู่',
@@ -221,7 +218,6 @@ const power=()=>{$('#hall').classList.toggle('on',lit);$('#power').textContent=T
 function set(l){L=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;document.title=T[l].name;
  document.querySelectorAll('[data-f]').forEach(i=>{const u=`img/press-${i.dataset.f}-${l}.webp`;if(i.getAttribute('src')!==u)i.src=u});
  all.forEach(e=>e.textContent=T[l][e.dataset.k]);power();
- const N={shake:'a1',tonight:'n1',yiwen:'y1',blackout:'d1',photo:'p1'};document.querySelectorAll('[data-p]').forEach(a=>a.setAttribute('aria-label',T[l][N[a.dataset.p]]));
 
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
